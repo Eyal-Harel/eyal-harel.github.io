@@ -61,8 +61,13 @@ section.proj{padding-block:clamp(56px,8vw,104px) 0}
 .card.shots.one{grid-template-columns:minmax(0,1fr);justify-items:center}
 .card.shots.one figure{max-width:300px}
 .shot{margin:0}
-.shot img{width:100%;border-radius:18px;border:1px solid var(--line)}
+.shot img,.shot video{width:100%;display:block;border-radius:18px;border:1px solid var(--line);background:#000}
 .shot figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.vwrap{position:relative}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.82);color:#1d1d1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.play:hover,.play:focus-visible{transform:scale(1.06);outline:none;box-shadow:0 0 0 4px var(--acc),0 8px 24px rgba(0,0,0,.25)}
+.play svg{margin-left:4px}
+.vwrap.playing .play{display:none}
 .cta{font-weight:600}
 .wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .wide .card{padding:16px}
@@ -134,7 +139,7 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <a class="cta" href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play ›</a>
 </div>
 <div class="card shots">
-<figure class="shot"><img src="assets/found/01-share.jpg" alt="Sharing a reel to Found"><figcaption>Share from Instagram or TikTok</figcaption></figure>
+<figure class="shot"><div class="vwrap"><video id="founddemo" src="assets/found/demo.mp4" poster="assets/found/demo-poster.jpg" playsinline preload="metadata" aria-label="Found demo: sharing a TikTok and getting the place in Google Maps"></video><button type="button" class="play" id="playbtn" aria-label="Play the Found demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>The whole flow, in 13 seconds</figcaption></figure>
 <figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
 </div>
 </div>
@@ -223,6 +228,9 @@ const step=()=>Math.max(row.clientWidth*0.8,200);
 document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
 document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
 row.tabIndex=0;
+const vid=document.getElementById('founddemo'),pb=document.getElementById('playbtn');
+pb.addEventListener('click',()=>{vid.controls=true;vid.closest('.vwrap').classList.add('playing');vid.play().catch(()=>{})});
+vid.addEventListener('ended',()=>{vid.controls=false;vid.closest('.vwrap').classList.remove('playing');vid.currentTime=0});
 row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){row.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){row.scrollBy({left:-step()});e.preventDefault()}});
 }
 </script>
