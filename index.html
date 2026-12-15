@@ -139,7 +139,7 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <a class="cta" href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play ›</a>
 </div>
 <div class="card shots">
-<figure class="shot"><div class="vwrap"><video id="founddemo" src="assets/found/demo.mp4" poster="assets/found/demo-poster.jpg" playsinline preload="metadata" aria-label="Found demo: sharing a TikTok and getting the place in Google Maps"></video><button type="button" class="play" id="playbtn" aria-label="Play the Found demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>The whole flow, in 13 seconds</figcaption></figure>
+<figure class="shot"><div class="vwrap"><video src="assets/found/demo.mp4" poster="assets/found/demo-poster.jpg" playsinline preload="metadata" aria-label="Found demo: sharing a TikTok and getting the place in Google Maps"></video><button type="button" class="play" aria-label="Play the Found demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>The whole flow, in 13 seconds</figcaption></figure>
 <figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
 </div>
 </div>
@@ -149,20 +149,20 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="phead"><span class="pill">In progress · B2B</span><h2>Where Is</h2><p>Started as a 3D model of my apartment that tells me where anything is. Now it's becoming in-store wayfinding for supermarkets.</p></div>
 <div class="bento">
 <div class="col">
-<div class="card"><h3>Where it started</h3><p>A cartoon 3D model built in code over an iPhone LiDAR scan. Tap a shelf to see what's on it, or ask Claude "where's my passport?" through a custom connector.</p></div>
+<div class="card"><h3>Where it started</h3><p>A cartoon 3D model built in code over an iPhone LiDAR scan. Tap a shelf to see what's on it, or just ask in plain words: "where's my passport?"</p></div>
 <div class="card"><h3>Where it's going</h3><ul><li>Scan a QR code at the entrance and a web app opens, no download.</li><li>Find any product down to aisle, side and shelf.</li><li>Paste a shopping list and get the shortest route to the checkout.</li><li>Retailers see what shoppers look for and can't find.</li></ul></div>
 <div class="card"><h3>Key decision</h3><p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized, so a new branch is a short layout description, set up in hours.</p></div>
 <div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span><span>MCP</span></div>
 </div>
 <div class="card shots">
-<figure class="shot"><img src="assets/whereis-1.jpg" alt="Product found on the 3D store map"><figcaption>Search a product: aisle, side, bay and shelf</figcaption></figure>
+<figure class="shot"><div class="vwrap"><video src="assets/whereis-demo.mp4" poster="assets/whereis-demo-poster.jpg" playsinline preload="metadata" aria-label="Where Is demo: product search and a routed shopping list"></video><button type="button" class="play" aria-label="Play the Where Is demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>Search, find the shelf, route a list</figcaption></figure>
 <figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
 </div>
 </div>
 </div></section>
 
 <section class="proj" id="expenses"><div class="wrap">
-<div class="phead"><span class="pill">In beta · friends use it</span><h2>Expense tracker</h2><p>Started as one iOS Shortcut that logged every Apple Pay tap. Now a web app: statements go in, a categorized monthly summary comes out.</p></div>
+<div class="phead"><span class="pill">Used for months · friends use it too</span><h2>Expense tracker</h2><p>Started as one iOS Shortcut that logged every Apple Pay tap. Now a web app: statements go in, a categorized monthly summary comes out.</p></div>
 <div class="bento">
 <div class="col">
 <div class="card"><h3>The problem</h3><p>Sorting bank and card records by hand was tedious, and I didn't want to pay a service to tell me where I overspend. The subscription would have been the first thing it flagged.</p></div>
@@ -228,9 +228,7 @@ const step=()=>Math.max(row.clientWidth*0.8,200);
 document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
 document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
 row.tabIndex=0;
-const vid=document.getElementById('founddemo'),pb=document.getElementById('playbtn');
-pb.addEventListener('click',()=>{vid.controls=true;vid.closest('.vwrap').classList.add('playing');vid.play().catch(()=>{})});
-vid.addEventListener('ended',()=>{vid.controls=false;vid.closest('.vwrap').classList.remove('playing');vid.currentTime=0});
+document.querySelectorAll('.vwrap').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('.play');b.addEventListener('click',()=>{document.querySelectorAll('.vwrap video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;w.classList.add('playing');v.play().catch(()=>{})});v.addEventListener('ended',()=>{v.controls=false;w.classList.remove('playing');v.currentTime=0})});
 row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){row.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){row.scrollBy({left:-step()});e.preventDefault()}});
 }
 </script>
