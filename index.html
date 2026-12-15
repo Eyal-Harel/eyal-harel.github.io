@@ -107,7 +107,7 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 @media(max-width:480px){.card{padding:20px}.card.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 
-<nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#work">Shalibo</a><a href="#coach">Running coach</a><a href="#found">Found</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#contact">Contact</a></div></div></nav>
+<nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#work">Shalibo</a><a href="#found">Found</a><a href="#coach">Running coach</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>I work in product and data, and I build my own apps.</h1>
@@ -154,20 +154,6 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="card"><h3>AI in the team</h3><p>AI agents for design QA and analysis, and a "company brain" that keeps every decision.</p></div>
 </div>
 </div></section>
-<section class="proj" id="coach"><div class="wrap">
-<div class="phead"><span class="pill">Used daily since 2025 · friends use it too</span><h2>AI running coach</h2><p>Reviews every run with me, adjusts my plan, and puts the next workout on my watch. It got me through a marathon.</p></div>
-<div class="bento">
-<div class="col">
-<div class="card"><h3>The problem</h3><p>Back in 2025, which in AI years is roughly the Stone Age, I tried ChatGPT as my coach. It had no long-term memory, so I logged every run by hand, and I still had to type every interval into my Garmin watch.</p></div>
-<div class="card"><h3>How it works</h3><ul><li>Every run syncs from the watch into a training log.</li><li>When something looks off, it asks what happened before changing the plan.</li><li>The next workouts land on the watch with one command.</li></ul></div>
-<div class="card warn"><h3>The blocker</h3><p>Garmin's API can read data but not write workouts. I found a workaround through a training platform that syncs with Garmin.</p></div>
-<div class="card"><h3>How it evolved</h3><p>Version one needed real infrastructure: a paid cloud server running Hermes, a Telegram bot, and Claude Code over SSH as my QA engineer. Once Claude's connectors could do the same job natively, I moved the coach into Claude and dropped the server. Fewer moving parts, nothing to host or maintain, and the coach works the same. It's now being built into the Shalibo Wellness app.</p></div>
-<div class="stack"><span>Claude</span><span>Python</span><span>Garmin sync</span></div>
-</div>
-<div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" width="540" height="1019" loading="lazy" decoding="async"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
-</div>
-</div></section>
-
 <section class="proj" id="found"><div class="wrap">
 <div class="phead"><span class="pill">Live on Google Play</span><h2>Found</h2><p>See a place in a reel or a TikTok, tap Share, keep scrolling. Every place it mentions gets pinned in Google Maps.</p></div>
 <div class="bento">
@@ -182,6 +168,20 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <figure class="shot"><div class="vwrap"><video src="assets/found/demo.mp4" poster="assets/found/demo-poster.jpg" playsinline preload="metadata" aria-label="Found demo: sharing a TikTok and getting the place in Google Maps"></video><button type="button" class="play" aria-label="Play the Found demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>The whole flow, in 13 seconds</figcaption></figure>
 <figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps" width="540" height="1080" loading="lazy" decoding="async"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
 </div>
+</div>
+</div></section>
+
+<section class="proj" id="coach"><div class="wrap">
+<div class="phead"><span class="pill">Used daily since 2025 · friends use it too</span><h2>AI running coach</h2><p>Reviews every run with me, adjusts my plan, and puts the next workout on my watch. It got me through a marathon.</p></div>
+<div class="bento">
+<div class="col">
+<div class="card"><h3>The problem</h3><p>Back in 2025, which in AI years is roughly the Stone Age, I tried ChatGPT as my coach. It had no long-term memory, so I logged every run by hand, and I still had to type every interval into my Garmin watch.</p></div>
+<div class="card"><h3>How it works</h3><ul><li>Every run syncs from the watch into a training log.</li><li>When something looks off, it asks what happened before changing the plan.</li><li>The next workouts land on the watch with one command.</li></ul></div>
+<div class="card warn"><h3>The blocker</h3><p>Garmin's API can read data but not write workouts. I found a workaround through a training platform that syncs with Garmin.</p></div>
+<div class="card"><h3>How it evolved</h3><p>Version one needed real infrastructure: a paid cloud server running Hermes, a Telegram bot, and Claude Code over SSH as my QA engineer. Once Claude's connectors could do the same job natively, I moved the coach into Claude and dropped the server. Fewer moving parts, nothing to host or maintain, and the coach works the same. It's now being built into the Shalibo Wellness app.</p></div>
+<div class="stack"><span>Claude</span><span>Python</span><span>Garmin sync</span></div>
+</div>
+<div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" width="540" height="1019" loading="lazy" decoding="async"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
 </div>
 </div></section>
 
