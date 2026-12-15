@@ -78,7 +78,7 @@ footer{background:#15181c;color:#d6dbe0;padding-block:clamp(36px,5vw,64px)}
 footer h2{color:#fff;font-size:32px;margin-bottom:10px}
 footer a{color:#ff8a6e}
 footer p{margin:0 0 6px}
-.pgrid:not(:has(.shot)){grid-template-columns:minmax(0,1fr)}
+.pgrid:not(:has(.shot)):not(.two){grid-template-columns:minmax(0,1fr)}
 .pgrid:not(:has(.shot))>.shots{display:none}
 .dash h3{font-size:22px;margin:40px 0 6px}
 .dash>p{margin:0 0 18px;max-width:68ch}
@@ -181,30 +181,36 @@ footer p{margin:0 0 6px}
 </div>
 <div class="shots">
 <!-- ADD: assets/whereis-1.jpg and assets/whereis-2.jpg = screenshots of the 3D store map / route. Missing files hide themselves. -->
-<figure class="shot"><img src="assets/whereis-1.jpg" alt="3D store map" onerror="this.closest('figure').remove()"><figcaption>Product search on the 3D store map</figcaption></figure>
-<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" onerror="this.closest('figure').remove()"><figcaption>A shopping list, routed</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-1.jpg" alt="3D store map" onerror="this.closest('figure').remove()"><figcaption>Search a product: aisle, side, bay and shelf</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" onerror="this.closest('figure').remove()"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
 </div>
 </div></section>
 
-<section class="proj" id="expenses"><div class="wrap pgrid">
-<div>
-<span class="tag">Used monthly · friends use it too</span>
+<section class="proj" id="expenses"><div class="wrap">
+<span class="tag">In beta · friends use it</span>
 <h2>Expense tracker</h2>
-<p class="one">Bank and credit card exports go in, a categorized spending sheet comes out.</p>
+<p class="one">It started as one iOS Shortcut that logged every Apple Pay tap into a Google Sheet. Now it's a web app anyone can use: bank and card statements go in, a categorized monthly summary comes out.</p>
+<div class="pgrid two" style="margin-top:8px">
+<div>
 <h3>The problem</h3>
-<p>Every bank and card company exports a different format, and sorting every transaction by hand each month is why most people stop tracking.</p>
+<p>Going over bank and credit card records and sorting them by hand was tedious, and I didn't want to pay a service to tell me where I overspend. The subscription would have been the first thing it flagged.</p>
+<h3>From a script to a product</h3>
+<p>The first version was a Shortcuts automation that fired the moment I paid with Apple Pay and logged the purchase, already categorized, with zero typing. It worked, but it was one script tied to one sheet for one person. So I rebuilt it as a full-stack web app, keeping the main goal: simple.</p>
+</div>
+<div>
 <h3>How it works</h3>
 <ul>
-<li>One monthly run takes the exports from the bank and the card companies and writes clean rows to a Google Sheet.</li>
-<li>Categories are decided in layers: a merchant rules table first, an LLM only for merchants it hasn't seen, and anything uncertain is flagged for review.</li>
-<li>Each review adds a rule, so the LLM is needed less every month.</li>
-<li>A separate pipeline pulls in Apple Pay transactions automatically.</li>
+<li>You pick the banks and cards you use and the categories you care about.</li>
+<li>Once a month you upload the statements you already get, or let the Apple Pay automation log purchases in real time. No bank connection.</li>
+<li>A merchant rules table sorts most transactions; an LLM handles the rest, and anything uncertain is flagged for review. Each review adds a rule.</li>
+<li>A monthly summary puts every category side by side across months, with colors that make spikes impossible to miss.</li>
 </ul>
-<div class="stack"><span>Python</span><span>Gemini</span><span>Google Sheets API</span><span>iOS Shortcuts</span></div>
+<div class="stack"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>LLM</span><span>iOS Shortcuts</span></div>
 </div>
-<div class="shots">
-<!-- ADD: assets/expenses-1.jpg = the spending sheet or dashboard (blur real amounts). Missing files hide themselves. -->
-<figure class="shot" style="grid-column:1/-1"><img src="assets/expenses-1.jpg" alt="Categorized spending" onerror="this.closest('figure').remove()"><figcaption>Categorized spending, sample data</figcaption></figure>
+</div>
+<div class="ba" style="margin-top:28px">
+<figure class="shot"><img src="assets/expenses-1.jpg" alt="Transactions with categories and review flags"><figcaption>Transactions: sorted by rules or AI, uncertain ones flagged for review. Sample data.</figcaption></figure>
+<figure class="shot"><img src="assets/expenses-2.jpg" alt="Monthly summary by category"><figcaption>Summary: every category across months, spikes highlighted. Sample data.</figcaption></figure>
 </div>
 </div></section>
 
