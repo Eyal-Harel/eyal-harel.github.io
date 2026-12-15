@@ -20,7 +20,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.022em}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
@@ -31,7 +31,6 @@ nav.top .links a{color:var(--ink);opacity:.8}
 nav.top .links a:hover{opacity:1;text-decoration:none}
 header.hero{padding-block:clamp(48px,8vw,104px) clamp(32px,5vw,64px);text-align:center}
 .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.05;font-weight:700;text-wrap:balance;max-width:16ch;margin:0 auto}
-.hero h1 span{color:var(--acc)}
 .hero p{font-size:clamp(18px,2vw,21px);line-height:1.4;color:var(--soft);max-width:44em;margin:22px auto 0;text-wrap:pretty}
 .hero .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:26px;font-size:16px}
 .hero .meta span{color:var(--soft)}
@@ -56,7 +55,7 @@ section.proj{padding-block:clamp(56px,8vw,104px) 0}
 .card.warn{background:var(--warn)}
 .card.warn h3{color:var(--warnink)}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
-.stack span{font-size:13px;color:var(--soft);background:var(--bg);border-radius:8px;padding:4px 10px}
+.stack span{font-size:13px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .card.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px;position:sticky;top:72px}
 .card.shots.one{grid-template-columns:minmax(0,1fr);justify-items:center}
 .card.shots.one figure{max-width:300px}
@@ -71,7 +70,7 @@ section.proj{padding-block:clamp(56px,8vw,104px) 0}
 .cta{font-weight:600}
 .wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .wide .card{padding:16px}
-.wide img{border-radius:12px;border:1px solid var(--line)}
+.wide img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top}
 .wide figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 .wide figure{margin:0}
 .rowcard{padding:20px 0 14px;margin-top:0}
@@ -86,13 +85,21 @@ section.proj{padding-block:clamp(56px,8vw,104px) 0}
 .rowbtns button:hover,.rowbtns button:focus-visible{background:var(--accf);color:var(--acc);outline:none}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .lab{display:inline-block;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--bg);color:var(--ink)}
-.lab.a{background:#ffd60a;color:#1d1d1f}
+.lab.a{background:var(--accf);color:var(--acc)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .three .card,.ba .card{padding:16px}
-.three img,.ba img{border-radius:10px;border:1px solid var(--line)}
+.three img,.ba img{border-radius:10px;border:1px solid var(--line);width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
 .three figure,.ba figure{margin:0}
 .three figcaption,.ba figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+img.zoomable{cursor:zoom-in}
+img.zoomable:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh}
+dialog.lightbox::backdrop{background:rgba(0,0,0,.82)}
+dialog.lightbox img{max-width:min(1400px,96vw);max-height:88vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
+dialog.lightbox p{color:#f5f5f7;font-size:14px;text-align:center;margin:10px 0 0}
+dialog.lightbox button{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1d1d1f;font-size:22px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}}
 footer{padding-block:clamp(64px,8vw,104px);text-align:center}
 footer h2{font-size:clamp(32px,4vw,44px);font-weight:700;margin-bottom:12px}
 footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
@@ -100,20 +107,54 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 @media(max-width:480px){.card{padding:20px}.card.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 
-<nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#coach">Running coach</a><a href="#found">Found</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#work">Work</a><a href="#contact">Contact</a></div></div></nav>
+<nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#work">Shalibo</a><a href="#coach">Running coach</a><a href="#found">Found</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
-<h1>I turn everyday problems <span>into working products.</span></h1>
+<h1>I work in product and data, and I build my own apps.</h1>
 <p>Over 2.5 years as a product and data analyst, most of it at Connecteam, working daily in SQL, dbt and BigQuery. Now leading a 0-to-1 wellness app at Shalibo Wellness. On the side, I ship my own products end to end with AI coding tools.</p>
-<div class="meta"><a href="#coach">See the projects</a><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a><a href="https://github.com/Eyal-Harel">GitHub</a><span>Tel Aviv</span></div>
-<div class="fan" aria-label="Found app screens">
-<img src="assets/found/03-saved-places.jpg" alt="Found saved places grouped by city">
-<img src="assets/found/02-notification-maps.jpg" alt="Found notification opening a place in Google Maps">
-<img src="assets/found/04-results.jpg" alt="Found results after sharing a video">
+<div class="meta"><a href="#work">See the work</a><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a><a href="https://github.com/Eyal-Harel">GitHub</a><span>Tel Aviv</span></div>
+<div class="fan" aria-label="Shalibo Wellness app screens">
+<img src="assets/shalibo/W-15.jpg" alt="Shalibo special event page" width="440" height="990">
+<img src="assets/shalibo/BC-12.jpg" alt="Shalibo 4-week mobility plan from the body check" width="440" height="954">
+<img src="assets/shalibo/AR-59.jpg" alt="Shalibo weekly scratch card" width="440" height="954">
 </div>
 </div></header>
 
 <main>
+<section class="proj" id="work"><div class="wrap">
+<div class="phead"><span class="pill">AI Product Manager (Fixed-term) · Sep&nbsp;2026&nbsp;–&nbsp;now</span><h2>Shalibo Wellness</h2><p>Leading the 0-to-1 rebuild of a corporate wellness app and its admin dashboard, launching in early January. I own the full UX/UI in Figma and work with an outsourced dev team from idea to production.</p></div>
+<div class="card rowcard">
+<div class="rowbar"><h3>The app</h3><div class="rowbtns"><button type="button" id="prev" aria-label="Previous screens">‹</button><button type="button" id="next" aria-label="Next screens">›</button></div></div>
+<div class="row" id="workrow">
+<figure><img src="assets/shalibo/W-15.jpg" alt="Special event page" width="440" height="990" loading="lazy" decoding="async"><figcaption>Special event</figcaption></figure>
+<figure><img src="assets/shalibo/S-01.jpg" alt="Services list" width="440" height="990" loading="lazy" decoding="async"><figcaption>Services</figcaption></figure>
+<figure><img src="assets/shalibo/S-11.jpg" alt="Booking calendar" width="440" height="954" loading="lazy" decoding="async"><figcaption>Booking a time</figcaption></figure>
+<figure><img src="assets/shalibo/S-23.jpg" alt="Waitlist offer" width="440" height="954" loading="lazy" decoding="async"><figcaption>A waitlist spot opens</figcaption></figure>
+<figure><img src="assets/shalibo/AR-40.jpg" alt="Rewards store" width="440" height="761" loading="lazy" decoding="async"><figcaption>Rewards store</figcaption></figure>
+<figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab" width="440" height="954" loading="lazy" decoding="async"><figcaption>Ways to earn</figcaption></figure>
+<figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card" width="440" height="954" loading="lazy" decoding="async"><figcaption>Weekly scratch card</figcaption></figure>
+<figure><img src="assets/shalibo/AR-61.jpg" alt="Scratch card win" width="440" height="954" loading="lazy" decoding="async"><figcaption>The reveal</figcaption></figure>
+<figure><img src="assets/shalibo/BC-ONB.jpg" alt="Body check onboarding" width="440" height="954" loading="lazy" decoding="async"><figcaption>Body check</figcaption></figure>
+<figure><img src="assets/shalibo/BC-07.jpg" alt="Live camera tracking" width="440" height="954" loading="lazy" decoding="async"><figcaption>Live movement tracking</figcaption></figure>
+<figure><img src="assets/shalibo/C-06.jpg" alt="Body check report" width="440" height="954" loading="lazy" decoding="async"><figcaption>The report</figcaption></figure>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>The admin dashboard</h3><p>The dev team had already built a first version. I captured every screen into Figma and redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p></div>
+<div class="ba" style="margin-top:16px">
+<figure class="card"><img class="zoomable" src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign" width="1440" height="900" loading="lazy" decoding="async"><figcaption><span class="lab">Before</span>Home, as first built</figcaption></figure>
+<figure class="card"><img class="zoomable" src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign" width="1440" height="981" loading="lazy" decoding="async"><figcaption><span class="lab a">After</span>What needs attention today</figcaption></figure>
+</div>
+<div class="three">
+<figure class="card"><img class="zoomable" src="assets/dashboard/db-reports.jpg" alt="Reports page" width="1440" height="1216" loading="lazy" decoding="async"><figcaption>Reports: pick dates, check, download</figcaption></figure>
+<figure class="card"><img class="zoomable" src="assets/dashboard/db-calendar.jpg" alt="Calendar week view" width="1440" height="1200" loading="lazy" decoding="async"><figcaption>Activities and appointments in one week</figcaption></figure>
+<figure class="card"><img class="zoomable" src="assets/dashboard/db-coins.jpg" alt="Rewards coin rules" width="1440" height="900" loading="lazy" decoding="async"><figcaption>One set of coin rules for every company</figcaption></figure>
+</div>
+<div class="how">
+<div class="card"><h3>Handoff</h3><p>Every screen has a code, a caption saying how you get there, and behavior notes right under it.</p></div>
+<div class="card"><h3>Specs</h3><p>A short PRD per feature with rules, edge cases and acceptance criteria, checked every release.</p></div>
+<div class="card"><h3>AI in the team</h3><p>AI agents for design QA and analysis, and a "company brain" that keeps every decision.</p></div>
+</div>
+</div></section>
 <section class="proj" id="coach"><div class="wrap">
 <div class="phead"><span class="pill">Used daily since 2025 · friends use it too</span><h2>AI running coach</h2><p>Reviews every run with me, adjusts my plan, and puts the next workout on my watch. It got me through a marathon.</p></div>
 <div class="bento">
@@ -122,9 +163,9 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="card"><h3>How it works</h3><ul><li>Every run syncs from the watch into a training log.</li><li>When something looks off, it asks what happened before changing the plan.</li><li>The next workouts land on the watch with one command.</li></ul></div>
 <div class="card warn"><h3>The blocker</h3><p>Garmin's API can read data but not write workouts. I found a workaround through a training platform that syncs with Garmin.</p></div>
 <div class="card"><h3>How it evolved</h3><p>Version one needed real infrastructure: a paid cloud server running Hermes, a Telegram bot, and Claude Code over SSH as my QA engineer. Once Claude's connectors could do the same job natively, I moved the coach into Claude and dropped the server. Fewer moving parts, nothing to host or maintain, and the coach works the same. It's now being built into the Shalibo Wellness app.</p></div>
-<div class="stack"><span>Claude</span><span>Python</span><span>Google Sheets API</span><span>Garmin sync</span></div>
+<div class="stack"><span>Claude</span><span>Python</span><span>Garmin sync</span></div>
 </div>
-<div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
+<div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" width="540" height="1019" loading="lazy" decoding="async"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
 </div>
 </div></section>
 
@@ -135,12 +176,12 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="card"><h3>The problem</h3><p>I kept saving videos of places I wanted to visit, then losing them. A saved folder doesn't tell you where anything is.</p></div>
 <div class="card"><h3>How it works</h3><ul><li>Lives in the share menu, so there's no app to open.</li><li>Reads the caption and spoken words, then notifies you when places are pinned.</li><li>Keeps every place grouped by city, never the video or your links.</li></ul></div>
 <div class="card"><h3>What it taught me</h3><p>Queues with Celery and Redis, caching, and evals on the location-extraction models, to pick the cheapest one that's still accurate enough.</p></div>
-<div class="stack"><span>Flutter</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Celery &amp; Redis</span></div>
+<div class="stack"><span>Flutter</span><span>FastAPI</span><span>Celery &amp; Redis</span></div>
 <a class="cta" href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play ›</a>
 </div>
 <div class="card shots">
 <figure class="shot"><div class="vwrap"><video src="assets/found/demo.mp4" poster="assets/found/demo-poster.jpg" playsinline preload="metadata" aria-label="Found demo: sharing a TikTok and getting the place in Google Maps"></video><button type="button" class="play" aria-label="Play the Found demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>The whole flow, in 13 seconds</figcaption></figure>
-<figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
+<figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps" width="540" height="1080" loading="lazy" decoding="async"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
 </div>
 </div>
 </div></section>
@@ -152,11 +193,11 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="card"><h3>Where it started</h3><p>A cartoon 3D model built in code over an iPhone LiDAR scan. Tap a shelf to see what's on it, or just ask in plain words: "where's my passport?"</p></div>
 <div class="card"><h3>Where it's going</h3><ul><li>Scan a QR code at the entrance and a web app opens, no download.</li><li>Find any product down to aisle, side and shelf.</li><li>Paste a shopping list and get the shortest route to the checkout.</li><li>Retailers see what shoppers look for and can't find.</li></ul></div>
 <div class="card"><h3>Key decision</h3><p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized, so a new branch is a short layout description, set up in hours.</p></div>
-<div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span><span>MCP</span></div>
+<div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span></div>
 </div>
 <div class="card shots">
 <figure class="shot"><div class="vwrap"><video src="assets/whereis-demo.mp4" poster="assets/whereis-demo-poster.jpg" playsinline preload="metadata" aria-label="Where Is demo: product search and a routed shopping list"></video><button type="button" class="play" aria-label="Play the Where Is demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>Search, find the shelf, route a list</figcaption></figure>
-<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" width="540" height="1169" loading="lazy" decoding="async"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
 </div>
 </div>
 </div></section>
@@ -170,63 +211,43 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 </div>
 <div class="col">
 <div class="card"><h3>How it works</h3><ul><li>Pick your banks, cards and categories once.</li><li>Upload the monthly statements, or let Apple Pay log purchases live. No bank connection.</li><li>Rules sort most transactions, an LLM handles the rest, and anything uncertain is flagged.</li><li>A monthly summary highlights every spike.</li></ul></div>
-<div class="stack"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>LLM</span><span>iOS Shortcuts</span></div>
+<div class="stack"><span>Next.js</span><span>Supabase</span><span>LLM</span></div>
 </div>
 </div>
 <div class="wide">
-<figure class="card"><img src="assets/expenses-1.jpg" alt="Transactions with categories and review flags"><figcaption>Transactions, sorted by rules or AI, with uncertain ones flagged. Sample data.</figcaption></figure>
-<figure class="card"><img src="assets/expenses-2.jpg" alt="Monthly summary by category"><figcaption>Every category across months, spikes highlighted. Sample data.</figcaption></figure>
+<figure class="card"><img class="zoomable" src="assets/expenses-1.jpg" alt="Transactions with categories and review flags" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Transactions, sorted by rules or AI, with uncertain ones flagged. Sample data.</figcaption></figure>
+<figure class="card"><img class="zoomable" src="assets/expenses-2.jpg" alt="Monthly summary by category" width="1200" height="1025" loading="lazy" decoding="async"><figcaption>Every category across months, spikes highlighted. Sample data.</figcaption></figure>
 </div>
 </div></section>
 
-<section class="proj" id="work"><div class="wrap">
-<div class="phead"><span class="pill">Sep 2026 – now · fixed-term</span><h2>AI Product Manager at Shalibo Wellness</h2><p>Leading the 0-to-1 rebuild of a corporate wellness app and its admin dashboard, launching in early January. I own the full UX/UI in Figma and work with an outsourced dev team from idea to production.</p></div>
-<div class="card rowcard">
-<div class="rowbar"><h3>The app</h3><div class="rowbtns"><button type="button" id="prev" aria-label="Previous screens">‹</button><button type="button" id="next" aria-label="Next screens">›</button></div></div>
-<div class="row" id="workrow">
-<figure><img src="assets/shalibo/W-15.jpg" alt="Special event page"><figcaption>Special event</figcaption></figure>
-<figure><img src="assets/shalibo/S-01.jpg" alt="Services list"><figcaption>Services</figcaption></figure>
-<figure><img src="assets/shalibo/S-11.jpg" alt="Booking calendar"><figcaption>Booking a time</figcaption></figure>
-<figure><img src="assets/shalibo/S-23.jpg" alt="Waitlist offer"><figcaption>A waitlist spot opens</figcaption></figure>
-<figure><img src="assets/shalibo/AR-40.jpg" alt="Rewards store"><figcaption>Rewards store</figcaption></figure>
-<figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab"><figcaption>Ways to earn</figcaption></figure>
-<figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card"><figcaption>Weekly scratch card</figcaption></figure>
-<figure><img src="assets/shalibo/AR-61.jpg" alt="Scratch card win"><figcaption>The reveal</figcaption></figure>
-<figure><img src="assets/shalibo/BC-ONB.jpg" alt="Body check onboarding"><figcaption>Body check</figcaption></figure>
-<figure><img src="assets/shalibo/BC-07.jpg" alt="Live camera tracking"><figcaption>Live movement tracking</figcaption></figure>
-<figure><img src="assets/shalibo/C-06.jpg" alt="Body check report"><figcaption>The report</figcaption></figure>
-</div>
-</div>
-<div class="card" style="margin-top:16px"><h3>The admin dashboard</h3><p>The dev team had already built a first version. I captured every screen into Figma and redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p></div>
-<div class="ba" style="margin-top:16px">
-<figure class="card"><img src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign"><figcaption><span class="lab">BEFORE</span>Home, as first built</figcaption></figure>
-<figure class="card"><img src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign"><figcaption><span class="lab a">AFTER</span>What needs attention today</figcaption></figure>
-</div>
-<div class="three">
-<figure class="card"><img src="assets/dashboard/db-reports.jpg" alt="Reports page"><figcaption>Reports: pick dates, check, download</figcaption></figure>
-<figure class="card"><img src="assets/dashboard/db-calendar.jpg" alt="Calendar week view"><figcaption>Activities and appointments in one week</figcaption></figure>
-<figure class="card"><img src="assets/dashboard/db-coins.jpg" alt="Rewards coin rules"><figcaption>One set of coin rules for every company</figcaption></figure>
-</div>
-<div class="how">
-<div class="card"><h3>Handoff</h3><p>Every screen has a code, a caption saying how you get there, and behavior notes right under it.</p></div>
-<div class="card"><h3>Specs</h3><p>A short PRD per feature with rules, edge cases and acceptance criteria, checked every release.</p></div>
-<div class="card"><h3>AI in the team</h3><p>AI agents for design QA and analysis, and a "company brain" that keeps every decision.</p></div>
-</div>
-</div></section>
 </main>
 
 <footer id="contact"><div class="wrap">
 <h2>Let's talk</h2>
-<p>eyalh747@gmail.com · +972 54 757 9264</p>
+<p><a href="mailto:eyalh747@gmail.com">eyalh747@gmail.com</a></p>
 <p><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a> · <a href="https://github.com/Eyal-Harel">GitHub</a></p>
 </div></footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Full-size screenshot"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
 <script>
 {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
+let opener=null;
+document.querySelectorAll('img.zoomable').forEach(img=>{
+  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Open full size: '+img.alt);
+  const open=()=>{opener=img;lbImg.src=img.src;lbImg.alt=img.alt;const fc=img.closest('figure').querySelector('figcaption');lbCap.textContent=fc?[...fc.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(': '):'';lb.showModal()};
+  img.addEventListener('click',open);
+  img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+lb.addEventListener('click',()=>lb.close());
+lb.addEventListener('close',()=>{if(opener)opener.focus()});
 const row=document.getElementById('workrow');
 const step=()=>Math.max(row.clientWidth*0.8,200);
-document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
-document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
+const beh=()=>reduce.matches?'auto':'smooth';
+document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:beh()}));
+document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:beh()}));
 row.tabIndex=0;
 document.querySelectorAll('.vwrap').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('.play');b.addEventListener('click',()=>{document.querySelectorAll('.vwrap video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;w.classList.add('playing');v.play().catch(()=>{})});v.addEventListener('ended',()=>{v.controls=false;w.classList.remove('playing');v.currentTime=0})});
 row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){row.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){row.scrollBy({left:-step()});e.preventDefault()}});
