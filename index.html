@@ -139,7 +139,6 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <figure><img src="assets/shalibo/C-06.jpg" alt="Body check report" width="440" height="954" loading="lazy" decoding="async"><figcaption>The report</figcaption></figure>
 </div>
 </div>
-<div class="card" style="margin-top:16px"><h3>The admin dashboard</h3><p>The dev team had already built a first version. I captured every screen into Figma and redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p></div>
 <div class="ba" style="margin-top:16px">
 <figure class="card"><img class="zoomable" src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign" width="1440" height="900" loading="lazy" decoding="async"><figcaption><span class="lab">Before</span>Home, as first built</figcaption></figure>
 <figure class="card"><img class="zoomable" src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign" width="1440" height="981" loading="lazy" decoding="async"><figcaption><span class="lab a">After</span>What needs attention today</figcaption></figure>
@@ -174,7 +173,7 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="bento">
 <div class="col">
 <div class="card"><h3>The problem</h3><p>I kept saving videos of places I wanted to visit, then losing them. A saved folder doesn't tell you where anything is.</p></div>
-<div class="card"><h3>How it works</h3><ul><li>Lives in the share menu, so there's no app to open.</li><li>Reads the caption and spoken words, then notifies you when places are pinned.</li><li>Keeps every place grouped by city, never the video or your links.</li></ul></div>
+<div class="card"><h3>How it works</h3><ul><li>Lives in the share menu, so there's no app to open.</li><li>Reads the caption and spoken words, then notifies you when places are pinned to Google Maps.</li><li>Keeps every place grouped by city, never the video or your links.</li></ul></div>
 <div class="card"><h3>What it taught me</h3><p>Queues with Celery and Redis, caching, and evals on the location-extraction models, to pick the cheapest one that's still accurate enough.</p></div>
 <div class="stack"><span>Flutter</span><span>FastAPI</span><span>Celery &amp; Redis</span></div>
 <a class="cta" href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play ›</a>
@@ -191,19 +190,19 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="bento">
 <div class="col">
 <div class="card"><h3>Where it started</h3><p>A cartoon 3D model built in code over an iPhone LiDAR scan. Tap a shelf to see what's on it, or just ask in plain words: "where's my passport?"</p></div>
-<div class="card"><h3>Where it's going</h3><ul><li>Scan a QR code at the entrance and a web app opens, no download.</li><li>Find any product down to aisle, side and shelf.</li><li>Paste a shopping list and get the shortest route to the checkout.</li><li>Retailers see what shoppers look for and can't find.</li></ul></div>
+<div class="card"><h3>Where it's going</h3><ul><li>Scan a QR code at the supermarket entrance and a web app opens, no download.</li><li>Find any product down to aisle, side and shelf.</li><li>Upload a shopping list and get the shortest route to the checkout.</li><li>Retailers see what shoppers look for and can't find.</li></ul></div>
 <div class="card"><h3>Key decision</h3><p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized, so a new branch is a short layout description, set up in hours.</p></div>
 <div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span></div>
 </div>
 <div class="card shots">
 <figure class="shot"><div class="vwrap"><video src="assets/whereis-demo.mp4" poster="assets/whereis-demo-poster.jpg" playsinline preload="metadata" aria-label="Where Is demo: a shopper pastes a list at the store entrance, gets the shortest route, and ticks items off on the way to the checkout"></video><button type="button" class="play" aria-label="Play the Where Is demo"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div><figcaption>Arrive, paste a list, walk the route</figcaption></figure>
-<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" width="540" height="1169" loading="lazy" decoding="async"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" width="540" height="1169" loading="lazy" decoding="async"><figcaption>An uploaded list becomes the shortest route</figcaption></figure>
 </div>
 </div>
 </div></section>
 
 <section class="proj" id="expenses"><div class="wrap">
-<div class="phead"><span class="pill">Used for months · friends use it too</span><h2>Expense tracker</h2><p>Started as one iOS Shortcut that logged every Apple Pay tap. Now a web app: statements go in, a categorized monthly summary comes out.</p></div>
+<div class="phead"><span class="pill">Live web app</span><h2>Expense tracker</h2><p>Started as one iOS Shortcut that logged every Apple Pay tap. Now a web app: statements go in, a categorized monthly summary comes out.</p></div>
 <div class="bento">
 <div class="col">
 <div class="card"><h3>The problem</h3><p>Sorting bank and card records by hand was tedious, and I didn't want to pay a service to tell me where I overspend.</p></div>
