@@ -113,10 +113,10 @@ footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
 <div class="phead"><span class="pill">Used daily since 2025 · friends use it too</span><h2>AI running coach</h2><p>Reviews every run with me, adjusts my plan, and puts the next workout on my watch. It got me through a marathon.</p></div>
 <div class="bento">
 <div class="col">
-<div class="card"><h3>The problem</h3><p>Back in 2025, which in AI years is roughly the Stone Age, I tried ChatGPT as my coach. It had no memory between sessions, so I logged every run by hand, and I still had to type every interval into my Garmin watch.</p></div>
+<div class="card"><h3>The problem</h3><p>Back in 2025, which in AI years is roughly the Stone Age, I tried ChatGPT as my coach. It had no long-term memory, so I logged every run by hand, and I still had to type every interval into my Garmin watch.</p></div>
 <div class="card"><h3>How it works</h3><ul><li>Every run syncs from the watch into a training log.</li><li>When something looks off, it asks what happened before changing the plan.</li><li>The next workouts land on the watch with one command.</li></ul></div>
 <div class="card warn"><h3>The blocker</h3><p>Garmin's API can read data but not write workouts. I found a workaround through a training platform that syncs with Garmin.</p></div>
-<div class="card"><h3>How it evolved</h3><p>Version one ran on a cloud server with Hermes over Telegram, with Claude Code over SSH as my QA engineer. When Claude's connectors matured, I moved it into Claude. It's now being built into the Shalibo Wellness app.</p></div>
+<div class="card"><h3>How it evolved</h3><p>Version one needed real infrastructure: a paid cloud server running Hermes, a Telegram bot, and Claude Code over SSH as my QA engineer. Once Claude's connectors could do the same job natively, I moved the coach into Claude and dropped the server. Fewer moving parts, nothing to host or maintain, and the coach works the same. It's now being built into the Shalibo Wellness app.</p></div>
 <div class="stack"><span>Claude</span><span>Python</span><span>Google Sheets API</span><span>Garmin sync</span></div>
 </div>
 <div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
