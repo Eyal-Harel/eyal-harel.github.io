@@ -80,6 +80,16 @@ footer a{color:#ff8a6e}
 footer p{margin:0 0 6px}
 .pgrid:not(:has(.shot)){grid-template-columns:minmax(0,1fr)}
 .pgrid:not(:has(.shot))>.shots{display:none}
+.dash h3{font-size:22px;margin:40px 0 6px}
+.dash>p{margin:0 0 18px;max-width:68ch}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.dash figure{margin:0}
+.dash img{width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 28px -20px rgba(0,0,0,.4)}
+.dash figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.lab{display:inline-block;font-weight:700;font-size:12.5px;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--line);color:var(--ink)}
+.lab.a{background:#f2c94c;color:#15181c}
+@media(max-width:820px){.ba,.dgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.hero .grid,.pgrid{grid-template-columns:minmax(0,1fr)}.shots{position:static}.how{grid-template-columns:minmax(0,1fr)}.proj .pgrid>.shots{order:2}}
 @media(max-width:480px){.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -107,7 +117,7 @@ footer p{margin:0 0 6px}
 <h2>AI running coach</h2>
 <p class="one">A coach that reviews every run with me, adjusts my plan, and puts the next workout straight onto my watch. I used it to train for and finish a marathon.</p>
 <h3>The problem</h3>
-<p>Training plans don't react to how a run actually went, and typing every interval into a Garmin watch by hand is slow and annoying. I wanted a coach that does both.</p>
+<p>Getting ready for a marathon, I first tried ChatGPT as my coach. It got old fast: no memory between sessions, logging every run by hand, and checking the plan myself. And typing every interval into a Garmin watch is slow and annoying.</p>
 <h3>How it works</h3>
 <ul>
 <li>Every run syncs from my Garmin watch into a training log the coach can read.</li>
@@ -116,12 +126,12 @@ footer p{margin:0 0 6px}
 </ul>
 <div class="callout"><b>The blocker</b>Garmin's API only lets you read data, not write workouts, so there's no direct way to push a workout to the watch. I found a workaround through a training platform that syncs with Garmin.</div>
 <h3>How it evolved</h3>
-<p>I built the first version a year ago on Telegram with Hermes, doing the integrations myself, because the tools couldn't do it out of the box. When Claude's connectors matured, I moved the coach there and kept what mattered. It's now being built into the Shalibo Wellness app for its users.</p>
+<p>The first version ran on a cloud server with Hermes and talked to me on Telegram, so I could tweak its prompts and guardrails from my phone. I paired Claude Code with the server over SSH as a hands-on QA engineer to debug the setup. When Claude's connectors matured, I moved the coach into Claude and kept what mattered. It's now being built into the Shalibo Wellness app for its users.</p>
 <div class="stack"><span>Claude</span><span>Python</span><span>Google Sheets API</span><span>Garmin sync</span></div>
 </div>
 <div class="shots">
 <!-- ADD: assets/coach-1.jpg = a chat where the coach asks about a run; assets/coach-2.jpg = the workout on the watch or in Garmin Connect. Missing files hide themselves. -->
-<figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" onerror="this.closest('figure').remove()"><figcaption>The coach asks before it adjusts</figcaption></figure>
+<figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" onerror="this.closest('figure').remove()"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure>
 <figure class="shot"><img src="assets/coach-2.jpg" alt="A workout pushed to the watch" onerror="this.closest('figure').remove()"><figcaption>The workout, on the watch</figcaption></figure>
 </div>
 </div></section>
@@ -198,7 +208,6 @@ footer p{margin:0 0 6px}
 </div>
 </div></section>
 
-<!-- WORK: check with the Shalibo CEO before publishing these screens. Delete this whole section to publish without them. -->
 <section class="proj work" id="work"><div class="wrap">
 <span class="tag">Sep 2026 – now · fixed-term</span>
 <h2>AI Product Manager at Shalibo Wellness</h2>
@@ -208,6 +217,7 @@ footer p{margin:0 0 6px}
 <figure><img src="assets/shalibo/S-01.jpg" alt="Services list"><figcaption>Services</figcaption></figure>
 <figure><img src="assets/shalibo/S-11.jpg" alt="Booking calendar"><figcaption>Booking a time</figcaption></figure>
 <figure><img src="assets/shalibo/S-23.jpg" alt="Waitlist offer"><figcaption>A waitlist spot opens</figcaption></figure>
+<figure><img src="assets/shalibo/AR-40.jpg" alt="Rewards store"><figcaption>Rewards store</figcaption></figure>
 <figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab"><figcaption>Rewards: ways to earn</figcaption></figure>
 <figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card"><figcaption>Weekly goal scratch card</figcaption></figure>
 <figure><img src="assets/shalibo/AR-61.jpg" alt="Scratch card win"><figcaption>The reveal</figcaption></figure>
@@ -217,6 +227,19 @@ footer p{margin:0 0 6px}
 <figure><img src="assets/shalibo/BC-05.jpg" alt="Body score progress"><figcaption>Progress over time</figcaption></figure>
 </div>
 <div class="scrollbtns"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
+<div class="dash">
+<h3>The admin dashboard</h3>
+<p>The dev team had already built a first dashboard. I captured every screen into Figma, then redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p>
+<div class="ba">
+<figure><img src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign"><figcaption><span class="lab">BEFORE</span>Home, as first built</figcaption></figure>
+<figure><img src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign"><figcaption><span class="lab a">AFTER</span>Home: what needs attention today</figcaption></figure>
+</div>
+<div class="dgrid">
+<figure><img src="assets/dashboard/db-reports.jpg" alt="Reports page"><figcaption>Reports: pick dates, check the numbers, download</figcaption></figure>
+<figure><img src="assets/dashboard/db-calendar.jpg" alt="Calendar week view"><figcaption>Calendar: activities and appointments in one week</figcaption></figure>
+<figure><img src="assets/dashboard/db-coins.jpg" alt="Rewards coin rules"><figcaption>Rewards: one set of coin rules for every company</figcaption></figure>
+</div>
+</div>
 <div class="how">
 <div><b>Design with a handoff in mind</b><p>Every screen has a code and a caption saying how you get there, with behavior notes right under it, so developers can build without a meeting.</p></div>
 <div><b>A spec per feature</b><p>Each feature gets a short PRD with rules, edge cases and acceptance criteria, which I check every release against.</p></div>
