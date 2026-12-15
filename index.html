@@ -5,104 +5,102 @@
 <meta name="description" content="Eyal Harel: products I've built, from idea to launch. Case studies and work.">
 <link rel="icon" href="assets/found/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE personal, confident, plain: a PM who ships things himself
-   IDEA a builder's project log: each project is an entry with the problem, the build, the blocker and what it taught
-   PICTURE real screens from the apps, large, beside each story
-   COLOUR white ground, near-black ink, one coral accent, warm sand panels
-   TYPE Space Grotesk for headings, Inter for text
-   LAYOUT hero with name and three Found screens; then one band per project, text left and screens right; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15181c,#eceff1);--soft:light-dark(#5b636b,#a3acb4);--line:light-dark(#e6e2db,#2a2e33);--sand:light-dark(#f6f2ec,#1a1d20);--acc:light-dark(#e04a2a,#ff7a5c);--accf:light-dark(#fde9e3,#3a1f18)}
+/* VOICE calm, precise, product-page: Apple's own way of presenting a product
+   IDEA an Apple product page and the iOS grouped-card layout: every point in its own rounded card
+   PICTURE real app screens in large cards beside the story cards
+   COLOUR light gray page, white cards, near-black text, one blue accent; dark mode in true black with gray cards
+   TYPE the system font (San Francisco on Apple devices), Inter elsewhere
+   LAYOUT each project: big title and one line, then a bento grid of short cards with a screens card on the side; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e3e3e8,#2c2c2e);--acc:light-dark(#0071e3,#2997ff);--accf:light-dark(#e8f1fc,#0b2a4a);--warn:light-dark(#fff4e0,#3a2a10);--warnink:light-dark(#8a5300,#ffc56b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
-nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:12px}
-nav.top b{font-family:"Space Grotesk",sans-serif;font-size:18px}
-nav.top .links{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
-nav.top .links a{color:var(--ink);text-decoration:none}
-nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--acc)}
-header.hero{padding-block:clamp(36px,6vw,80px) clamp(28px,4vw,56px)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.022em}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:52px}
+nav.top b{font-size:17px;font-weight:600}
+nav.top .links{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:14px}
+nav.top .links a{color:var(--ink);opacity:.8}
+nav.top .links a:hover{opacity:1;text-decoration:none}
+header.hero{padding-block:clamp(48px,8vw,104px) clamp(32px,5vw,64px);text-align:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.05;font-weight:700;text-wrap:balance;max-width:16ch;margin:0 auto}
 .hero h1 span{color:var(--acc)}
-.hero p{font-size:18px;max-width:52ch;margin:18px 0 0;color:var(--ink)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--soft)}
-.fan{display:flex;justify-content:center;align-items:flex-end;gap:0}
-.fan img{width:31%;border-radius:20px;border:1px solid var(--line);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
-.fan img:nth-child(1){transform:rotate(-6deg) translate(18px,10px)}
+.hero p{font-size:clamp(18px,2vw,21px);line-height:1.4;color:var(--soft);max-width:44em;margin:22px auto 0;text-wrap:pretty}
+.hero .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:26px;font-size:16px}
+.hero .meta span{color:var(--soft)}
+.fan{display:flex;justify-content:center;align-items:flex-end;margin:48px auto 0;max-width:620px}
+.fan img{width:30%;border-radius:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.fan img:nth-child(1){transform:rotate(-5deg) translate(22px,14px)}
 .fan img:nth-child(2){position:relative;z-index:2;width:34%}
-.fan img:nth-child(3){transform:rotate(6deg) translate(-18px,10px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);background:var(--bg)}
-.chip:hover,.chip:focus-visible{border-color:var(--acc);color:var(--acc)}
-section.proj{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
-section.proj:nth-of-type(even){background:var(--sand)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--acc);background:var(--accf);border-radius:999px;padding:4px 12px;margin-bottom:14px}
-.proj h2{font-size:clamp(30px,4vw,42px)}
-.proj .one{font-size:18px;margin:12px 0 20px;max-width:58ch}
-.proj h3{font-size:17px;margin:22px 0 6px}
-.proj p{margin:0 0 10px;max-width:62ch}
-.proj ul{margin:0 0 10px;padding-left:20px;max-width:62ch}
-.proj li{margin-bottom:6px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.stack span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--bg)}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:sticky;top:84px}
-.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.shots.wide{grid-template-columns:minmax(0,1fr)}
+.fan img:nth-child(3){transform:rotate(5deg) translate(-22px,14px)}
+section.proj{padding-block:clamp(56px,8vw,104px) 0}
+.phead{margin-bottom:24px}
+.pill{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:var(--accf);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.phead h2{font-size:clamp(34px,5vw,52px);line-height:1.06;font-weight:700}
+.phead p{font-size:clamp(19px,2vw,22px);line-height:1.38;color:var(--soft);margin:12px 0 0;max-width:36em;text-wrap:pretty}
+.bento{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;gap:16px}
+.card{background:var(--card);border-radius:22px;padding:24px 26px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -16px rgba(0,0,0,.12)}
+.card h3{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:8px}
+.card p{margin:0;font-size:17px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{position:relative;padding-left:22px}
+.card li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.card.warn{background:var(--warn)}
+.card.warn h3{color:var(--warnink)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:13px;color:var(--soft);background:var(--bg);border-radius:8px;padding:4px 10px}
+.card.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px;position:sticky;top:72px}
+.card.shots.one{grid-template-columns:minmax(0,1fr);justify-items:center}
+.card.shots.one figure{max-width:300px}
 .shot{margin:0}
-.shot img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 32px -22px rgba(0,0,0,.4);background:var(--bg)}
-.shots.wide .shot img{border-radius:12px}
-.shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
-.callout{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0}
-.callout b{display:block;margin-bottom:2px}
-.work .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:22px}
-.work .row figure{flex:0 0 clamp(150px,17vw,190px);scroll-snap-align:start;margin:0}
-.work .row img{border-radius:16px;border:1px solid var(--line)}
-.work .row figcaption{font-size:13px;color:var(--soft);margin-top:6px}
-.scrollbtns{display:flex;gap:8px;margin-top:6px}
-.scrollbtns button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
-.scrollbtns button:hover,.scrollbtns button:focus-visible{border-color:var(--acc);outline:none}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.how div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
-.how b{display:block;margin-bottom:4px}
-.how p{margin:0;font-size:15.5px}
-footer{background:#15181c;color:#d6dbe0;padding-block:clamp(36px,5vw,64px)}
-footer h2{color:#fff;font-size:32px;margin-bottom:10px}
-footer a{color:#ff8a6e}
-footer p{margin:0 0 6px}
-.pgrid:not(:has(.shot)):not(.two){grid-template-columns:minmax(0,1fr)}
-.pgrid:not(:has(.shot))>.shots{display:none}
-.dash h3{font-size:22px;margin:40px 0 6px}
-.dash>p{margin:0 0 18px;max-width:68ch}
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.dash figure{margin:0}
-.dash img{width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 28px -20px rgba(0,0,0,.4)}
-.dash figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
-.lab{display:inline-block;font-weight:700;font-size:12.5px;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--line);color:var(--ink)}
-.lab.a{background:#f2c94c;color:#15181c}
-@media(max-width:820px){.ba,.dgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.hero .grid,.pgrid{grid-template-columns:minmax(0,1fr)}.shots{position:static}.how{grid-template-columns:minmax(0,1fr)}.proj .pgrid>.shots{order:2}}
-@media(max-width:480px){.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.cta{font-weight:600}
+.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.wide .card{padding:16px}
+.wide img{border-radius:12px;border:1px solid var(--line)}
+.wide figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.wide figure{margin:0}
+.rowcard{padding:20px 0 14px;margin-top:0}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 8px;scrollbar-width:thin}
+.row figure{flex:0 0 clamp(150px,17vw,180px);scroll-snap-align:start;margin:0}
+.row img{border-radius:18px;border:1px solid var(--line)}
+.row figcaption{font-size:13px;color:var(--soft);margin-top:8px;text-align:center}
+.rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px 12px}
+.rowbar h3{margin:0}
+.rowbtns{display:flex;gap:8px}
+.rowbtns button{font:inherit;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.rowbtns button:hover,.rowbtns button:focus-visible{background:var(--accf);color:var(--acc);outline:none}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lab{display:inline-block;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--bg);color:var(--ink)}
+.lab.a{background:#ffd60a;color:#1d1d1f}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.three .card,.ba .card{padding:16px}
+.three img,.ba img{border-radius:10px;border:1px solid var(--line)}
+.three figure,.ba figure{margin:0}
+.three figcaption,.ba figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+footer{padding-block:clamp(64px,8vw,104px);text-align:center}
+footer h2{font-size:clamp(32px,4vw,44px);font-weight:700;margin-bottom:12px}
+footer p{margin:0 0 6px;color:var(--soft);font-size:18px}
+@media(max-width:820px){.bento,.wide,.ba,.three,.how{grid-template-columns:minmax(0,1fr)}.card.shots{position:static}}
+@media(max-width:480px){.card{padding:20px}.card.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 
 <nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#coach">Running coach</a><a href="#found">Found</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#work">Work</a><a href="#contact">Contact</a></div></div></nav>
 
-<header class="hero"><div class="wrap grid">
-<div>
+<header class="hero"><div class="wrap">
 <h1>I turn everyday problems <span>into working products.</span></h1>
-<p>I'm Eyal. I spent over two years as a product analyst at Connecteam, working daily in SQL, dbt and BigQuery, and I now lead a 0-to-1 wellness app at Shalibo Wellness. On the side, I ship my own products end to end with AI coding tools: idea, design, code, deployment and real users.</p>
-<div class="chips"><a class="chip" href="#coach">AI running coach</a><a class="chip" href="#found">Found, on Google Play</a><a class="chip" href="#whereis">Where Is, 3D wayfinding</a><a class="chip" href="#expenses">Expense tracker</a></div>
-<div class="meta"><span>Tel Aviv</span><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a><a href="https://github.com/Eyal-Harel">GitHub</a><span>eyalh747@gmail.com</span></div>
-</div>
+<p>Over two years as a product analyst at Connecteam, working daily in SQL, dbt and BigQuery. Now leading a 0-to-1 wellness app at Shalibo Wellness. On the side, I ship my own products end to end with AI coding tools.</p>
+<div class="meta"><a href="#coach">See the projects</a><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a><a href="https://github.com/Eyal-Harel">GitHub</a><span>Tel Aviv</span></div>
 <div class="fan" aria-label="Found app screens">
 <img src="assets/found/03-saved-places.jpg" alt="Found saved places grouped by city">
 <img src="assets/found/02-notification-maps.jpg" alt="Found notification opening a place in Google Maps">
@@ -111,144 +109,103 @@ footer p{margin:0 0 6px}
 </div></header>
 
 <main>
-<section class="proj" id="coach"><div class="wrap pgrid">
-<div>
-<span class="tag">Used daily since 2025 · friends use it too</span>
-<h2>AI running coach</h2>
-<p class="one">A coach that reviews every run with me, adjusts my plan, and puts the next workout straight onto my watch. I used it to train for and finish a marathon.</p>
-<h3>The problem</h3>
-<p>Getting ready for a marathon, I first tried ChatGPT as my coach. It got old fast: no memory between sessions, logging every run by hand, and checking the plan myself. And typing every interval into a Garmin watch is slow and annoying.</p>
-<h3>How it works</h3>
-<ul>
-<li>Every run syncs from my Garmin watch into a training log the coach can read.</li>
-<li>When something in the data looks off, it asks me what happened before deciding whether the plan should change, so a real fitness signal and a random interruption get treated differently.</li>
-<li>The next workouts land on the watch with one command.</li>
-</ul>
-<div class="callout"><b>The blocker</b>Garmin's API only lets you read data, not write workouts, so there's no direct way to push a workout to the watch. I found a workaround through a training platform that syncs with Garmin.</div>
-<h3>How it evolved</h3>
-<p>The first version ran on a cloud server with Hermes and talked to me on Telegram, so I could tweak its prompts and guardrails from my phone. I paired Claude Code with the server over SSH as a hands-on QA engineer to debug the setup. When Claude's connectors matured, I moved the coach into Claude and kept what mattered. It's now being built into the Shalibo Wellness app for its users.</p>
+<section class="proj" id="coach"><div class="wrap">
+<div class="phead"><span class="pill">Used daily since 2025 · friends use it too</span><h2>AI running coach</h2><p>Reviews every run with me, adjusts my plan, and puts the next workout on my watch. It got me through a marathon.</p></div>
+<div class="bento">
+<div class="col">
+<div class="card"><h3>The problem</h3><p>I tried ChatGPT as my coach first. No memory between sessions, logging every run by hand, and typing every interval into my Garmin watch.</p></div>
+<div class="card"><h3>How it works</h3><ul><li>Every run syncs from the watch into a training log.</li><li>When something looks off, it asks what happened before changing the plan.</li><li>The next workouts land on the watch with one command.</li></ul></div>
+<div class="card warn"><h3>The blocker</h3><p>Garmin's API can read data but not write workouts. I found a workaround through a training platform that syncs with Garmin.</p></div>
+<div class="card"><h3>How it evolved</h3><p>Version one ran on a cloud server with Hermes over Telegram, with Claude Code over SSH as my QA engineer. When Claude's connectors matured, I moved it into Claude. It's now being built into the Shalibo Wellness app.</p></div>
 <div class="stack"><span>Claude</span><span>Python</span><span>Google Sheets API</span><span>Garmin sync</span></div>
 </div>
-<div class="shots">
-<!-- ADD: assets/coach-1.jpg = a chat where the coach asks about a run; assets/coach-2.jpg = the workout on the watch or in Garmin Connect. Missing files hide themselves. -->
-<figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" onerror="this.closest('figure').remove()"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure>
-<figure class="shot"><img src="assets/coach-2.jpg" alt="A workout pushed to the watch" onerror="this.closest('figure').remove()"><figcaption>The workout, on the watch</figcaption></figure>
+<div class="card shots one"><figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run"><figcaption>It spots a pace drop, asks why, and offers to update the plan</figcaption></figure></div>
 </div>
 </div></section>
 
-<section class="proj" id="found"><div class="wrap pgrid">
-<div>
-<span class="tag">Live on Google Play</span>
-<h2>Found</h2>
-<p class="one">See a place in a reel or a TikTok, tap Share, keep scrolling. Found pins every place the video mentions in Google Maps.</p>
-<h3>The problem</h3>
-<p>I kept saving videos of restaurants and spots I wanted to visit, then losing them. Screenshots and saved folders don't tell you where a place is.</p>
-<h3>How it works</h3>
-<ul>
-<li>It lives in the share menu, so there's no app to open: share the video and keep scrolling.</li>
-<li>It reads the caption and the spoken words, finds each place, and sends a notification when they're pinned.</li>
-<li>Every place is kept in the app, grouped by city, so a week of saved videos becomes a trip plan.</li>
-<li>It stores only the place, never the video or your links.</li>
-</ul>
-<h3>What it taught me</h3>
-<p>To keep it fast and cheap, I learned queues with Celery and Redis, caching, and running evals on the models that extract locations, so I could pick the cheapest one that was still accurate enough.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play</a></p>
+<section class="proj" id="found"><div class="wrap">
+<div class="phead"><span class="pill">Live on Google Play</span><h2>Found</h2><p>See a place in a reel or a TikTok, tap Share, keep scrolling. Every place it mentions gets pinned in Google Maps.</p></div>
+<div class="bento">
+<div class="col">
+<div class="card"><h3>The problem</h3><p>I kept saving videos of places I wanted to visit, then losing them. A saved folder doesn't tell you where anything is.</p></div>
+<div class="card"><h3>How it works</h3><ul><li>Lives in the share menu, so there's no app to open.</li><li>Reads the caption and spoken words, then notifies you when places are pinned.</li><li>Keeps every place grouped by city, never the video or your links.</li></ul></div>
+<div class="card"><h3>What it taught me</h3><p>Queues with Celery and Redis, caching, and evals on the location-extraction models, to pick the cheapest one that's still accurate enough.</p></div>
 <div class="stack"><span>Flutter</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Celery &amp; Redis</span></div>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play ›</a>
 </div>
-<div class="shots">
-<figure class="shot"><img src="assets/found/01-share.jpg" alt="Sharing a reel to Found from the share menu"><figcaption>Share from Instagram or TikTok</figcaption></figure>
+<div class="card shots">
+<figure class="shot"><img src="assets/found/01-share.jpg" alt="Sharing a reel to Found"><figcaption>Share from Instagram or TikTok</figcaption></figure>
 <figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
 </div>
+</div>
 </div></section>
 
-<section class="proj" id="whereis"><div class="wrap pgrid">
-<div>
-<span class="tag">In progress · B2B</span>
-<h2>Where Is</h2>
-<p class="one">It started as a 3D model of my apartment that tells me where anything is stored. Now it's becoming in-store wayfinding for supermarket chains.</p>
-<h3>Where it started</h3>
-<p>I scanned my apartment with an iPhone LiDAR scan and built a cartoon 3D model in code over it. Tap a shelf to see what's on it, search with typos and the camera flies to the right drawer, or just ask Claude "where's my passport?" through a custom connector.</p>
-<h3>Where it's going</h3>
-<ul>
-<li>A shopper scans a QR code at the store entrance and a web app opens instantly, with no download.</li>
-<li>Search any product and see the exact aisle, side and shelf on a 3D map of that branch.</li>
-<li>Paste a shopping list and get the shortest route through the store to the checkout.</li>
-<li>For the retailer, searches show what people want and can't find: demand and out-of-stock signals.</li>
-</ul>
-<h3>Key decisions</h3>
-<p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized (aisles, bays, shelves), so a new branch is a short layout description, set up in hours. No indoor GPS for the first version: aisle-level directions are enough.</p>
+<section class="proj" id="whereis"><div class="wrap">
+<div class="phead"><span class="pill">In progress · B2B</span><h2>Where Is</h2><p>Started as a 3D model of my apartment that tells me where anything is. Now it's becoming in-store wayfinding for supermarkets.</p></div>
+<div class="bento">
+<div class="col">
+<div class="card"><h3>Where it started</h3><p>A cartoon 3D model built in code over an iPhone LiDAR scan. Tap a shelf to see what's on it, or ask Claude "where's my passport?" through a custom connector.</p></div>
+<div class="card"><h3>Where it's going</h3><ul><li>Scan a QR code at the entrance and a web app opens, no download.</li><li>Find any product down to aisle, side and shelf.</li><li>Paste a shopping list and get the shortest route to the checkout.</li><li>Retailers see what shoppers look for and can't find.</li></ul></div>
+<div class="card"><h3>Key decision</h3><p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized, so a new branch is a short layout description, set up in hours.</p></div>
 <div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span><span>MCP</span></div>
 </div>
-<div class="shots">
-<!-- ADD: assets/whereis-1.jpg and assets/whereis-2.jpg = screenshots of the 3D store map / route. Missing files hide themselves. -->
-<figure class="shot"><img src="assets/whereis-1.jpg" alt="3D store map" onerror="this.closest('figure').remove()"><figcaption>Search a product: aisle, side, bay and shelf</figcaption></figure>
-<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" onerror="this.closest('figure').remove()"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
+<div class="card shots">
+<figure class="shot"><img src="assets/whereis-1.jpg" alt="Product found on the 3D store map"><figcaption>Search a product: aisle, side, bay and shelf</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route"><figcaption>A pasted list becomes the shortest route</figcaption></figure>
+</div>
 </div>
 </div></section>
 
 <section class="proj" id="expenses"><div class="wrap">
-<span class="tag">In beta · friends use it</span>
-<h2>Expense tracker</h2>
-<p class="one">It started as one iOS Shortcut that logged every Apple Pay tap into a Google Sheet. Now it's a web app anyone can use: bank and card statements go in, a categorized monthly summary comes out.</p>
-<div class="pgrid two" style="margin-top:8px">
-<div>
-<h3>The problem</h3>
-<p>Going over bank and credit card records and sorting them by hand was tedious, and I didn't want to pay a service to tell me where I overspend. The subscription would have been the first thing it flagged.</p>
-<h3>From a script to a product</h3>
-<p>The first version was a Shortcuts automation that fired the moment I paid with Apple Pay and logged the purchase, already categorized, with zero typing. It worked, but it was one script tied to one sheet for one person. So I rebuilt it as a full-stack web app, keeping the main goal: simple.</p>
+<div class="phead"><span class="pill">In beta · friends use it</span><h2>Expense tracker</h2><p>Started as one iOS Shortcut that logged every Apple Pay tap. Now a web app: statements go in, a categorized monthly summary comes out.</p></div>
+<div class="bento">
+<div class="col">
+<div class="card"><h3>The problem</h3><p>Sorting bank and card records by hand was tedious, and I didn't want to pay a service to tell me where I overspend. The subscription would have been the first thing it flagged.</p></div>
+<div class="card"><h3>From a script to a product</h3><p>The Shortcut worked, but it was one script, one sheet, one person. I rebuilt it as a full-stack web app and kept the main goal: simple.</p></div>
 </div>
-<div>
-<h3>How it works</h3>
-<ul>
-<li>You pick the banks and cards you use and the categories you care about.</li>
-<li>Once a month you upload the statements you already get, or let the Apple Pay automation log purchases in real time. No bank connection.</li>
-<li>A merchant rules table sorts most transactions; an LLM handles the rest, and anything uncertain is flagged for review. Each review adds a rule.</li>
-<li>A monthly summary puts every category side by side across months, with colors that make spikes impossible to miss.</li>
-</ul>
+<div class="col">
+<div class="card"><h3>How it works</h3><ul><li>Pick your banks, cards and categories once.</li><li>Upload the monthly statements, or let Apple Pay log purchases live. No bank connection.</li><li>Rules sort most transactions, an LLM handles the rest, and anything uncertain is flagged.</li><li>A monthly summary highlights every spike.</li></ul></div>
 <div class="stack"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>LLM</span><span>iOS Shortcuts</span></div>
 </div>
 </div>
-<div class="ba" style="margin-top:28px">
-<figure class="shot"><img src="assets/expenses-1.jpg" alt="Transactions with categories and review flags"><figcaption>Transactions: sorted by rules or AI, uncertain ones flagged for review. Sample data.</figcaption></figure>
-<figure class="shot"><img src="assets/expenses-2.jpg" alt="Monthly summary by category"><figcaption>Summary: every category across months, spikes highlighted. Sample data.</figcaption></figure>
+<div class="wide">
+<figure class="card"><img src="assets/expenses-1.jpg" alt="Transactions with categories and review flags"><figcaption>Transactions, sorted by rules or AI, with uncertain ones flagged. Sample data.</figcaption></figure>
+<figure class="card"><img src="assets/expenses-2.jpg" alt="Monthly summary by category"><figcaption>Every category across months, spikes highlighted. Sample data.</figcaption></figure>
 </div>
 </div></section>
 
-<section class="proj work" id="work"><div class="wrap">
-<span class="tag">Sep 2026 – now · fixed-term</span>
-<h2>AI Product Manager at Shalibo Wellness</h2>
-<p class="one">I'm leading the 0-to-1 rebuild of a corporate wellness app and its admin dashboard, launching in early January. I own the full UX/UI design in Figma and work with an outsourced dev team from idea to production.</p>
+<section class="proj" id="work"><div class="wrap">
+<div class="phead"><span class="pill">Sep 2026 – now · fixed-term</span><h2>AI Product Manager at Shalibo Wellness</h2><p>Leading the 0-to-1 rebuild of a corporate wellness app and its admin dashboard, launching in early January. I own the full UX/UI in Figma and work with an outsourced dev team from idea to production.</p></div>
+<div class="card rowcard">
+<div class="rowbar"><h3>The app</h3><div class="rowbtns"><button type="button" id="prev" aria-label="Previous screens">‹</button><button type="button" id="next" aria-label="Next screens">›</button></div></div>
 <div class="row" id="workrow">
 <figure><img src="assets/shalibo/W-15.jpg" alt="Special event page"><figcaption>Special event</figcaption></figure>
 <figure><img src="assets/shalibo/S-01.jpg" alt="Services list"><figcaption>Services</figcaption></figure>
 <figure><img src="assets/shalibo/S-11.jpg" alt="Booking calendar"><figcaption>Booking a time</figcaption></figure>
 <figure><img src="assets/shalibo/S-23.jpg" alt="Waitlist offer"><figcaption>A waitlist spot opens</figcaption></figure>
 <figure><img src="assets/shalibo/AR-40.jpg" alt="Rewards store"><figcaption>Rewards store</figcaption></figure>
-<figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab"><figcaption>Rewards: ways to earn</figcaption></figure>
-<figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card"><figcaption>Weekly goal scratch card</figcaption></figure>
+<figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab"><figcaption>Ways to earn</figcaption></figure>
+<figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card"><figcaption>Weekly scratch card</figcaption></figure>
 <figure><img src="assets/shalibo/AR-61.jpg" alt="Scratch card win"><figcaption>The reveal</figcaption></figure>
 <figure><img src="assets/shalibo/BC-ONB.jpg" alt="Body check onboarding"><figcaption>Body check</figcaption></figure>
 <figure><img src="assets/shalibo/BC-07.jpg" alt="Live camera tracking"><figcaption>Live movement tracking</figcaption></figure>
 <figure><img src="assets/shalibo/C-06.jpg" alt="Body check report"><figcaption>The report</figcaption></figure>
 </div>
-<div class="scrollbtns"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
-<div class="dash">
-<h3>The admin dashboard</h3>
-<p>The dev team had already built a first dashboard. I captured every screen into Figma, then redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p>
-<div class="ba">
-<figure><img src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign"><figcaption><span class="lab">BEFORE</span>Home, as first built</figcaption></figure>
-<figure><img src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign"><figcaption><span class="lab a">AFTER</span>Home: what needs attention today</figcaption></figure>
 </div>
-<div class="dgrid">
-<figure><img src="assets/dashboard/db-reports.jpg" alt="Reports page"><figcaption>Reports: pick dates, check the numbers, download</figcaption></figure>
-<figure><img src="assets/dashboard/db-calendar.jpg" alt="Calendar week view"><figcaption>Calendar: activities and appointments in one week</figcaption></figure>
-<figure><img src="assets/dashboard/db-coins.jpg" alt="Rewards coin rules"><figcaption>Rewards: one set of coin rules for every company</figcaption></figure>
+<div class="card" style="margin-top:16px"><h3>The admin dashboard</h3><p>The dev team had already built a first version. I captured every screen into Figma and redesigned it module by module: 16 menu items became 11, and the home page went from raw counters to what an admin needs to act on today.</p></div>
+<div class="ba" style="margin-top:16px">
+<figure class="card"><img src="assets/dashboard/db-before.jpg" alt="Dashboard home before the redesign"><figcaption><span class="lab">BEFORE</span>Home, as first built</figcaption></figure>
+<figure class="card"><img src="assets/dashboard/db-after.jpg" alt="Dashboard home after the redesign"><figcaption><span class="lab a">AFTER</span>What needs attention today</figcaption></figure>
 </div>
+<div class="three">
+<figure class="card"><img src="assets/dashboard/db-reports.jpg" alt="Reports page"><figcaption>Reports: pick dates, check, download</figcaption></figure>
+<figure class="card"><img src="assets/dashboard/db-calendar.jpg" alt="Calendar week view"><figcaption>Activities and appointments in one week</figcaption></figure>
+<figure class="card"><img src="assets/dashboard/db-coins.jpg" alt="Rewards coin rules"><figcaption>One set of coin rules for every company</figcaption></figure>
 </div>
 <div class="how">
-<div><b>Design with a handoff in mind</b><p>Every screen has a code and a caption saying how you get there, with behavior notes right under it, so developers can build without a meeting.</p></div>
-<div><b>A spec per feature</b><p>Each feature gets a short PRD with rules, edge cases and acceptance criteria, which I check every release against.</p></div>
-<div><b>AI as part of the team</b><p>As the only product person, I work with AI agents for design QA and analysis, and keep every decision in a "company brain" they can read.</p></div>
+<div class="card"><h3>Handoff</h3><p>Every screen has a code, a caption saying how you get there, and behavior notes right under it.</p></div>
+<div class="card"><h3>Specs</h3><p>A short PRD per feature with rules, edge cases and acceptance criteria, checked every release.</p></div>
+<div class="card"><h3>AI in the team</h3><p>AI agents for design QA and analysis, and a "company brain" that keeps every decision.</p></div>
 </div>
 </div></section>
 </main>
