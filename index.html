@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyal Harel</title>
+<meta name="description" content="Eyal Harel, product manager who builds. Projects, case studies and work.">
+<link rel="icon" href="assets/found/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal, confident, plain: a PM who ships things himself
+   IDEA a builder's project log: each project is an entry with the problem, the build, the blocker and what it taught
+   PICTURE real screens from the apps, large, beside each story
+   COLOUR white ground, near-black ink, one coral accent, warm sand panels
+   TYPE Space Grotesk for headings, Inter for text
+   LAYOUT hero with name and three Found screens; then one band per project, text left and screens right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15181c,#eceff1);--soft:light-dark(#5b636b,#a3acb4);--line:light-dark(#e6e2db,#2a2e33);--sand:light-dark(#f6f2ec,#1a1d20);--acc:light-dark(#e04a2a,#ff7a5c);--accf:light-dark(#fde9e3,#3a1f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:12px}
+nav.top b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+nav.top .links{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
+nav.top .links a{color:var(--ink);text-decoration:none}
+nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--acc)}
+header.hero{padding-block:clamp(36px,6vw,80px) clamp(28px,4vw,56px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:18px;max-width:52ch;margin:18px 0 0;color:var(--ink)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--soft)}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:0}
+.fan img{width:31%;border-radius:20px;border:1px solid var(--line);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.fan img:nth-child(1){transform:rotate(-6deg) translate(18px,10px)}
+.fan img:nth-child(2){position:relative;z-index:2;width:34%}
+.fan img:nth-child(3){transform:rotate(6deg) translate(-18px,10px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);color:var(--acc)}
+section.proj{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+section.proj:nth-of-type(even){background:var(--sand)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--acc);background:var(--accf);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.proj h2{font-size:clamp(30px,4vw,42px)}
+.proj .one{font-size:18px;margin:12px 0 20px;max-width:58ch}
+.proj h3{font-size:17px;margin:22px 0 6px}
+.proj p{margin:0 0 10px;max-width:62ch}
+.proj ul{margin:0 0 10px;padding-left:20px;max-width:62ch}
+.proj li{margin-bottom:6px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.stack span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--bg)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:sticky;top:84px}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.wide{grid-template-columns:minmax(0,1fr)}
+.shot{margin:0}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 32px -22px rgba(0,0,0,.4);background:var(--bg)}
+.shots.wide .shot img{border-radius:12px}
+.shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0}
+.callout b{display:block;margin-bottom:2px}
+.work .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:22px}
+.work .row figure{flex:0 0 clamp(150px,17vw,190px);scroll-snap-align:start;margin:0}
+.work .row img{border-radius:16px;border:1px solid var(--line)}
+.work .row figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.scrollbtns{display:flex;gap:8px;margin-top:6px}
+.scrollbtns button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.scrollbtns button:hover,.scrollbtns button:focus-visible{border-color:var(--acc);outline:none}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.how b{display:block;margin-bottom:4px}
+.how p{margin:0;font-size:15.5px}
+footer{background:#15181c;color:#d6dbe0;padding-block:clamp(36px,5vw,64px)}
+footer h2{color:#fff;font-size:32px;margin-bottom:10px}
+footer a{color:#ff8a6e}
+footer p{margin:0 0 6px}
+.pgrid:not(:has(.shot)){grid-template-columns:minmax(0,1fr)}
+.pgrid:not(:has(.shot))>.shots{display:none}
+@media(max-width:820px){.hero .grid,.pgrid{grid-template-columns:minmax(0,1fr)}.shots{position:static}.how{grid-template-columns:minmax(0,1fr)}.proj .pgrid>.shots{order:2}}
+@media(max-width:480px){.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+
+<nav class="top"><div class="wrap"><b>Eyal Harel</b><div class="links"><a href="#coach">Running coach</a><a href="#found">Found</a><a href="#whereis">Where Is</a><a href="#expenses">Expenses</a><a href="#work">Work</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero"><div class="wrap grid">
+<div>
+<h1>Product manager <span>who builds.</span></h1>
+<p>I turn problems from my own life into working products, and ship them end to end with AI coding tools: idea, design, code, deployment and real users. By day I lead a 0-to-1 wellness app at Shalibo Wellness. Before that, I spent over two years as a product analyst at Connecteam.</p>
+<div class="chips"><a class="chip" href="#coach">AI running coach</a><a class="chip" href="#found">Found, on Google Play</a><a class="chip" href="#whereis">Where Is, 3D wayfinding</a><a class="chip" href="#expenses">Expense tracker</a></div>
+<div class="meta"><span>Tel Aviv</span><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a><a href="https://github.com/Eyal-Harel">GitHub</a><span>eyalh747@gmail.com</span></div>
+</div>
+<div class="fan" aria-label="Found app screens">
+<img src="assets/found/03-saved-places.jpg" alt="Found saved places grouped by city">
+<img src="assets/found/02-notification-maps.jpg" alt="Found notification opening a place in Google Maps">
+<img src="assets/found/04-results.jpg" alt="Found results after sharing a video">
+</div>
+</div></header>
+
+<main>
+<section class="proj" id="coach"><div class="wrap pgrid">
+<div>
+<span class="tag">Used daily since 2025 · friends use it too</span>
+<h2>AI running coach</h2>
+<p class="one">A coach that reviews every run with me, adjusts my plan, and puts the next workout straight onto my watch. I used it to train for and finish a marathon.</p>
+<h3>The problem</h3>
+<p>Training plans don't react to how a run actually went, and typing every interval into a Garmin watch by hand is slow and annoying. I wanted a coach that does both.</p>
+<h3>How it works</h3>
+<ul>
+<li>Every run syncs from my Garmin watch into a training log the coach can read.</li>
+<li>When something in the data looks off, it asks me what happened before deciding whether the plan should change, so a real fitness signal and a random interruption get treated differently.</li>
+<li>The next workouts land on the watch with one command.</li>
+</ul>
+<div class="callout"><b>The blocker</b>Garmin's API only lets you read data, not write workouts, so there's no direct way to push a workout to the watch. I found a workaround through a training platform that syncs with Garmin.</div>
+<h3>How it evolved</h3>
+<p>I built the first version a year ago on Telegram with Hermes, doing the integrations myself, because the tools couldn't do it out of the box. When Claude's connectors matured, I moved the coach there and kept what mattered. It's now being built into the Shalibo Wellness app for its users.</p>
+<div class="stack"><span>Claude</span><span>Python</span><span>Google Sheets API</span><span>Garmin sync</span></div>
+</div>
+<div class="shots">
+<!-- ADD: assets/coach-1.jpg = a chat where the coach asks about a run; assets/coach-2.jpg = the workout on the watch or in Garmin Connect. Missing files hide themselves. -->
+<figure class="shot"><img src="assets/coach-1.jpg" alt="The coach asking about a run" onerror="this.closest('figure').remove()"><figcaption>The coach asks before it adjusts</figcaption></figure>
+<figure class="shot"><img src="assets/coach-2.jpg" alt="A workout pushed to the watch" onerror="this.closest('figure').remove()"><figcaption>The workout, on the watch</figcaption></figure>
+</div>
+</div></section>
+
+<section class="proj" id="found"><div class="wrap pgrid">
+<div>
+<span class="tag">Live on Google Play</span>
+<h2>Found</h2>
+<p class="one">See a place in a reel or a TikTok, tap Share, keep scrolling. Found pins every place the video mentions in Google Maps.</p>
+<h3>The problem</h3>
+<p>I kept saving videos of restaurants and spots I wanted to visit, then losing them. Screenshots and saved folders don't tell you where a place is.</p>
+<h3>How it works</h3>
+<ul>
+<li>It lives in the share menu, so there's no app to open: share the video and keep scrolling.</li>
+<li>It reads the caption and the spoken words, finds each place, and sends a notification when they're pinned.</li>
+<li>Every place is kept in the app, grouped by city, so a week of saved videos becomes a trip plan.</li>
+<li>It stores only the place, never the video or your links.</li>
+</ul>
+<h3>What it taught me</h3>
+<p>To keep it fast and cheap, I learned queues with Celery and Redis, caching, and running evals on the models that extract locations, so I could pick the cheapest one that was still accurate enough.</p>
+<p><a href="https://play.google.com/store/apps/details?id=com.eyalharel.found">See it on Google Play</a></p>
+<div class="stack"><span>Flutter</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Celery &amp; Redis</span></div>
+</div>
+<div class="shots">
+<figure class="shot"><img src="assets/found/01-share.jpg" alt="Sharing a reel to Found from the share menu"><figcaption>Share from Instagram or TikTok</figcaption></figure>
+<figure class="shot"><img src="assets/found/02-notification-maps.jpg" alt="Notification opening the place in Google Maps"><figcaption>Tap the notification, it's in Maps</figcaption></figure>
+</div>
+</div></section>
+
+<section class="proj" id="whereis"><div class="wrap pgrid">
+<div>
+<span class="tag">In progress · B2B</span>
+<h2>Where Is</h2>
+<p class="one">It started as a 3D model of my apartment that tells me where anything is stored. Now it's becoming in-store wayfinding for supermarket chains.</p>
+<h3>Where it started</h3>
+<p>I scanned my apartment with an iPhone LiDAR scan and built a cartoon 3D model in code over it. Tap a shelf to see what's on it, search with typos and the camera flies to the right drawer, or just ask Claude "where's my passport?" through a custom connector.</p>
+<h3>Where it's going</h3>
+<ul>
+<li>A shopper scans a QR code at the store entrance and a web app opens instantly, with no download.</li>
+<li>Search any product and see the exact aisle, side and shelf on a 3D map of that branch.</li>
+<li>Paste a shopping list and get the shortest route through the store to the checkout.</li>
+<li>For the retailer, searches show what people want and can't find: demand and out-of-stock signals.</li>
+</ul>
+<h3>Key decisions</h3>
+<p>Stores are modelled in code, not in a 3D editor. Supermarkets are standardized (aisles, bays, shelves), so a new branch is a short layout description, set up in hours. No indoor GPS for the first version: aisle-level directions are enough.</p>
+<div class="stack"><span>React</span><span>Three.js</span><span>Cloudflare Workers + D1</span><span>MCP</span></div>
+</div>
+<div class="shots">
+<!-- ADD: assets/whereis-1.jpg and assets/whereis-2.jpg = screenshots of the 3D store map / route. Missing files hide themselves. -->
+<figure class="shot"><img src="assets/whereis-1.jpg" alt="3D store map" onerror="this.closest('figure').remove()"><figcaption>Product search on the 3D store map</figcaption></figure>
+<figure class="shot"><img src="assets/whereis-2.jpg" alt="Shopping list route" onerror="this.closest('figure').remove()"><figcaption>A shopping list, routed</figcaption></figure>
+</div>
+</div></section>
+
+<section class="proj" id="expenses"><div class="wrap pgrid">
+<div>
+<span class="tag">Used monthly · friends use it too</span>
+<h2>Expense tracker</h2>
+<p class="one">Bank and credit card exports go in, a categorized spending sheet comes out.</p>
+<h3>The problem</h3>
+<p>Every bank and card company exports a different format, and sorting every transaction by hand each month is why most people stop tracking.</p>
+<h3>How it works</h3>
+<ul>
+<li>One monthly run takes the exports from the bank and the card companies and writes clean rows to a Google Sheet.</li>
+<li>Categories are decided in layers: a merchant rules table first, an LLM only for merchants it hasn't seen, and anything uncertain is flagged for review.</li>
+<li>Each review adds a rule, so the LLM is needed less every month.</li>
+<li>A separate pipeline pulls in Apple Pay transactions automatically.</li>
+</ul>
+<div class="stack"><span>Python</span><span>Gemini</span><span>Google Sheets API</span><span>iOS Shortcuts</span></div>
+</div>
+<div class="shots">
+<!-- ADD: assets/expenses-1.jpg = the spending sheet or dashboard (blur real amounts). Missing files hide themselves. -->
+<figure class="shot" style="grid-column:1/-1"><img src="assets/expenses-1.jpg" alt="Categorized spending" onerror="this.closest('figure').remove()"><figcaption>Categorized spending, sample data</figcaption></figure>
+</div>
+</div></section>
+
+<!-- WORK: check with the Shalibo CEO before publishing these screens. Delete this whole section to publish without them. -->
+<section class="proj work" id="work"><div class="wrap">
+<span class="tag">Sep 2026 – now · fixed-term</span>
+<h2>AI Product Manager at Shalibo Wellness</h2>
+<p class="one">I'm leading the 0-to-1 rebuild of a corporate wellness app and its admin dashboard, launching in early January. I own the full UX/UI design in Figma and work with an outsourced dev team from idea to production.</p>
+<div class="row" id="workrow">
+<figure><img src="assets/shalibo/W-15.jpg" alt="Special event page"><figcaption>Special event</figcaption></figure>
+<figure><img src="assets/shalibo/S-01.jpg" alt="Services list"><figcaption>Services</figcaption></figure>
+<figure><img src="assets/shalibo/S-11.jpg" alt="Booking calendar"><figcaption>Booking a time</figcaption></figure>
+<figure><img src="assets/shalibo/S-23.jpg" alt="Waitlist offer"><figcaption>A waitlist spot opens</figcaption></figure>
+<figure><img src="assets/shalibo/AR-55.jpg" alt="Rewards earn tab"><figcaption>Rewards: ways to earn</figcaption></figure>
+<figure><img src="assets/shalibo/AR-59.jpg" alt="Weekly scratch card"><figcaption>Weekly goal scratch card</figcaption></figure>
+<figure><img src="assets/shalibo/AR-61.jpg" alt="Scratch card win"><figcaption>The reveal</figcaption></figure>
+<figure><img src="assets/shalibo/BC-ONB.jpg" alt="Body check onboarding"><figcaption>Body check</figcaption></figure>
+<figure><img src="assets/shalibo/BC-07.jpg" alt="Live camera tracking"><figcaption>Live movement tracking</figcaption></figure>
+<figure><img src="assets/shalibo/C-06.jpg" alt="Body check report"><figcaption>The report</figcaption></figure>
+<figure><img src="assets/shalibo/BC-05.jpg" alt="Body score progress"><figcaption>Progress over time</figcaption></figure>
+</div>
+<div class="scrollbtns"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
+<div class="how">
+<div><b>Design with a handoff in mind</b><p>Every screen has a code and a caption saying how you get there, with behavior notes right under it, so developers can build without a meeting.</p></div>
+<div><b>A spec per feature</b><p>Each feature gets a short PRD with rules, edge cases and acceptance criteria, which I check every release against.</p></div>
+<div><b>AI as part of the team</b><p>As the only product person, I work with AI agents for design QA and analysis, and keep every decision in a "company brain" they can read.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p>eyalh747@gmail.com · +972 54 757 9264</p>
+<p><a href="https://www.linkedin.com/in/eyal-harel-3a713a234/">LinkedIn</a> · <a href="https://github.com/Eyal-Harel">GitHub</a></p>
+</div></footer>
+
+<script>
+{
+const row=document.getElementById('workrow');
+const step=()=>Math.max(row.clientWidth*0.8,200);
+document.getElementById('prev').addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('next').addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
+row.tabIndex=0;
+row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){row.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){row.scrollBy({left:-step()});e.preventDefault()}});
+}
+</script>
+</body></html>
